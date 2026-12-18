@@ -1,6 +1,6 @@
 warn(322)
 
-shared.Executed = false
+--shared.Executed = false
 if shared.Executed then
     return
 end
@@ -63,7 +63,7 @@ local function Cast(_Target, _Spell, _SelectionType, _User)
     )
 end
 --
-shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
+shared.AUTOFARMOALGO = true --not shared.AUTOFARMOALGO
 
 local Class = "Paladin"
 local Spells = {
