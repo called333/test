@@ -42,12 +42,14 @@ local function GetEnemies(IgnoreInvincible)
 end
 local function LowestHealth(Percentage)
     local EnemyTable = GetEnemies(true)
-    table.sort(EnemyTable, function(a, b)
-        if Percentage then
-            return (a.Health/a.MaxHealth) < (b.Health/b.MaxHealth)
-        else
-            return a.Health < b.Health
-        end
+    pcall(function()
+        table.sort(EnemyTable, function(a, b)
+            if Percentage then
+                return (a.Health/a.MaxHealth) < (b.Health/b.MaxHealth)
+            else
+                return a.Health < b.Health
+            end
+        end)
     end)
     return EnemyTable
 end
