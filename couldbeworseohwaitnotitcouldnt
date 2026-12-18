@@ -100,7 +100,7 @@ task.spawn(function()
 end)
 --
 local BoolInd = 1
-while shared.AUTOFARMOALGO and task.wait(0.25) do
+while shared.AUTOFARMOALGO and task.wait(0.5) do
     local Character = Player.Character
     -- Restart
     if Character and Character:GetAttribute("Fallen") then
@@ -158,9 +158,10 @@ while shared.AUTOFARMOALGO and task.wait(0.25) do
                 continue
             end
         end
+    else  
+        PlayerRequest:FireServer(
+            "SetVote",
+            1
+        )
     end
-    PlayerRequest:FireServer(
-        "SetVote",
-        1
-    )
 end
