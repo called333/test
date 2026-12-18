@@ -1,6 +1,6 @@
 warn(322)
 
---shared.Executed = false
+shared.Executed = false
 if shared.Executed then
     return
 end
@@ -12,12 +12,13 @@ queue_on_teleport([[loadstring(game:HttpGet("https://raw.githubusercontent.com/c
 --
 local Player = game.Players.LocalPlayer
 
-local VotingUI = Player.PlayerGui.MainUI.UI.Voting
+local VotingUI = Player.PlayerGui:WaitForChild("MainUI").UI.Voting
 local Paths = VotingUI.Stage.Paths
 
-local Enemies = workspace.Enemies
-local Call = game.ReplicatedStorage.Remotes.RequestPlayer
-local PlayerRequest = game.ReplicatedStorage.Remotes.PlayerRequest
+local Enemies = workspace:WaitForChild("Enemies")
+local Remotes = game.ReplicatedStorage:WaitForChild("Remotes")
+local Call = Remotes.RequestPlayer
+local PlayerRequest = Remotes.PlayerRequest
 --
 local function GetPath()
     local Cards = Paths:FindFirstChild("Cards")
@@ -63,7 +64,7 @@ local function Cast(_Target, _Spell, _SelectionType, _User)
     )
 end
 --
-shared.AUTOFARMOALGO = true --not shared.AUTOFARMOALGO
+shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
 
 local Class = "Paladin"
 local Spells = {
