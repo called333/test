@@ -1,6 +1,6 @@
 warn(322)
 
-shared.Executed = false
+--shared.Executed = false
 if shared.Executed then
     return
 end
@@ -120,6 +120,14 @@ while shared.AUTOFARMOALGO and task.wait(0.25) do
         end
         continue
     end
+    -- Relic Selection
+    Call:InvokeServer(
+        "PickRelic",
+        {
+            Token = 1,
+            Id = false
+        }
+    )
     -- Card Selection
     for Ind = BoolInd, BoolInd + 5 do
         if Call:InvokeServer(
