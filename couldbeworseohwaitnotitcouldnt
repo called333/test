@@ -111,12 +111,23 @@ while shared.AUTOFARMOALGO and task.wait(0.5) do
     -- Cast Spell
     local Enemy = LowestHealth()
     if next(Enemy) then
+        local HitLanded = false
         for Ind = 1, #Enemy do
             for _, Spell in next, Spells[Class] do
                 if Cast(Enemy[Ind].Order, Spell) then 
+                    HitLanded = true
                     break
                 end
             end
+        end
+        if not HitLanded then
+            Call:InvokeServer(
+                "RequestSelection",
+                {
+                    User = "Player",
+                    SelectionType = "Guard" -- Focus
+                }
+            )
         end
         continue
     end
