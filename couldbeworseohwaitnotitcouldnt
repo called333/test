@@ -1,0 +1,155 @@
+warn(322)
+
+shared.Executed = false
+if shared.Executed then
+    return
+end
+shared.Executed = true
+
+if not game:IsLoaded() then game.Loaded:Wait() end
+--
+queue_on_teleport([[loadstring(game:HttpGet("https://raw.githubusercontent.com/called333/test/refs/heads/main/couldbeworseohwaitnotitcouldnt"))()]])
+--
+local Player = game.Players.LocalPlayer
+
+local VotingUI = Player.PlayerGui.MainUI.UI.Voting
+local Paths = VotingUI.Stage.Paths
+
+local Enemies = workspace.Enemies
+local Call = game.ReplicatedStorage.Remotes.RequestPlayer
+local PlayerRequest = game.ReplicatedStorage.Remotes.PlayerRequest
+--
+local function GetPath()
+    local Cards = Paths:FindFirstChild("Cards")
+    if Cards then
+        for _, Card in ipairs(Cards:GetChildren()) do
+            if Card.TypeLabel.Text == "FIGHT" or Card.TypeLabel.Text == "EVENT" then
+                return tonumber(string.match(Card.Name, "%d+"))
+            end
+        end
+        return 1
+    end
+    return
+end
+--
+local function GetEnemies(IgnoreInvincible)
+    local ToReturn = {}
+    for Ind, Enemy in ipairs(Enemies:GetChildren()) do
+        ToReturn[Ind] = Enemy:GetAttributes()
+    end
+    return ToReturn
+end
+local function LowestHealth(Percentage)
+    local EnemyTable = GetEnemies(true)
+    table.sort(EnemyTable, function(a, b)
+        if Percentage then
+            return (a.Health/a.MaxHealth) < (b.Health/b.MaxHealth)
+        else
+            return a.Health < b.Health
+        end
+    end)
+    return EnemyTable
+end
+--
+local function Cast(_Target, _Spell, _SelectionType, _User)
+    return Call:InvokeServer(
+        "RequestSelection",
+        {
+            Target = _Target, -- Enemy
+            Selection = _Spell, -- Spell
+            User = _User or "Player", -- ???
+            SelectionType = _SelectionType or "Action", -- ???
+        }
+    )
+end
+--
+shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
+
+local Class = "Paladin"
+local Spells = {
+    ["Brawler"] = {
+        "Uppercut",
+        "Haymaker",
+        "Jab",
+    },
+    ["Paladin"] = {
+        "HallowedCut",
+        "SmitingBlow",
+        "Rebuke",
+    },
+}
+local PointsAlloc = {
+    ["Brawler"] = "Strength",
+    ["Paladin"] = "Strength",
+}
+--
+task.spawn(function()
+    local VIM = cloneref(game:GetService("VirtualInputManager"))
+    local UIS = cloneref(game:GetService("UserInputService"))
+
+    local XLoc, YLoc = 927, 533
+    print("Starting anti afk")
+    while shared.AUTOFARMOALGO and task.wait(3) do
+        VIM:SendMouseButtonEvent(XLoc, YLoc, 0, true, game, 0)
+        VIM:SendMouseButtonEvent(XLoc, YLoc, 0, false, game, 0)
+    end
+    print("Anti afk disabled")
+end)
+--
+local BoolInd = 1
+while shared.AUTOFARMOALGO and task.wait(0.25) do
+    local Character = Player.Character
+    -- Restart
+    if Character and Character:GetAttribute("Fallen") then
+        PlayerRequest:FireServer("PlayAgain")
+        task.wait(10)
+        continue
+    end
+    -- Cast Spell
+    local Enemy = LowestHealth()
+    if next(Enemy) then
+        for Ind = 1, #Enemy do
+            for _, Spell in next, Spells[Class] do
+                if Cast(Enemy[Ind].Order, Spell) then 
+                    break
+                end
+            end
+        end
+        continue
+    end
+    -- Card Selection
+    for Ind = BoolInd, BoolInd + 5 do
+        if Call:InvokeServer(
+            "PickBoon",
+            {
+                Draft = Ind,
+                Card = 1,
+            }
+        ) then
+            BoolInd += 1
+        else
+            break
+        end
+    end
+    -- Point Allocation
+    if Call:InvokeServer("SpendStatPoint", PointsAlloc[Class]) then
+        continue
+    end
+    -- Vote Ready/Encounter
+    if VotingUI.Visible then
+        local Path = GetPath()
+        if Path then
+            print(Path)
+            if PlayerRequest:FireServer(
+                "SetVote",
+                Path
+            ) ~= "" then
+                continue
+            end
+        end
+    end
+    PlayerRequest:FireServer(
+        "SetVote",
+        1
+    )
+end
