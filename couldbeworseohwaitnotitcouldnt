@@ -100,7 +100,7 @@ local ClassPattern = {
         function(Character, IsMyTurn)
             if IsMyTurn then
                 local Statuses = Character:GetAttribute("Effects")
-                if Statuses and Statuses:find("Anointed") then
+                if Statuses and not Statuses:find("Anointed") then
                     return Call:InvokeServer(
                         "RequestSelection",
                         {
