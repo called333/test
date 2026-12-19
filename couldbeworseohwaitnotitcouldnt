@@ -79,9 +79,9 @@ local Spells = {
         "Jab",
     },
     ["Paladin"] = {
-        "HallowedCut",
         "SmitingBlow",
         "Rebuke",
+        "HallowedCut",
     },
 }
 local PointsAlloc = {
