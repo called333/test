@@ -54,6 +54,9 @@ local function LowestHealth(Percentage)
     return EnemyTable
 end
 --
+local function MyTurn()
+    return Player.Character and Player.Character:FindFirstChild("TurnCueRim")
+end
 local function Cast(_Target, _Spell, _SelectionType, _User)
     return Call:InvokeServer(
         "RequestSelection",
@@ -87,24 +90,27 @@ local PointsAlloc = {
 }
 local ClassPattern = {
     ["Paladin"] = {
-        function(Character)
-            if Character:GetAttribute("PaladinStance") ~= "Zeal" then
+        function(Character, IsMyTurn)
+            if IsMyTurn and Character:GetAttribute("PaladinStance") ~= "Zeal" then
                 return Call:InvokeServer(
                     "ShiftStance"
                 )
             end
         end,
-        function(Character)
-            if Character:GetAttribute("Effects"):find("Anointed") then
-                return Call:InvokeServer(
-                    "RequestSelection",
-                    {
-                        Target = 1,
-                        Selection = "OathOfArms",
-                        User = "Player",
-                        SelectionType = "Action"
-                    }
-                )
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                local Statuses = Character:GetAttribute("Effects")
+                if Statuses and Statuses:find("Anointed") then
+                    return Call:InvokeServer(
+                        "RequestSelection",
+                        {
+                            Target = 1,
+                            Selection = "OathOfArms",
+                            User = "Player",
+                            SelectionType = "Action"
+                        }
+                    )
+                end
             end
         end,
     },
@@ -126,6 +132,7 @@ end)
 local BoolInd = 1
 while shared.AUTOFARMOALGO and task.wait(0.5) do
     local Character = Player.Character
+    local IsMyTurn = MyTurn()
     if Character then
         -- Restart
         if Character:GetAttribute("Fallen") then
@@ -137,7 +144,7 @@ while shared.AUTOFARMOALGO and task.wait(0.5) do
         -- Class Pattern
         local PatternUsed = false
         for _, Func in next, ClassPattern[Class] do
-            if Func(Character) then
+            if Func(Character, IsMyTurn) then
                 PatternUsed = true
                 break
             end
@@ -148,7 +155,7 @@ while shared.AUTOFARMOALGO and task.wait(0.5) do
     end
     -- Cast Spell
     local Enemy = LowestHealth()
-    if next(Enemy) then
+    if next(Enemy) and IsMyTurn then
         local HitLanded = false
         for Ind = 1, #Enemy do
             for _, Spell in next, Spells[Class] do
