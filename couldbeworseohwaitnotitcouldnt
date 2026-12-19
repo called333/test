@@ -85,6 +85,30 @@ local PointsAlloc = {
     ["Brawler"] = "Strength",
     ["Paladin"] = "Strength",
 }
+local ClassPattern = {
+    ["Paladin"] = {
+        function(Character)
+            if Character:GetAttribute("PaladinStance") ~= "Zeal" then
+                return Call:InvokeServer(
+                    "ShiftStance"
+                )
+            end
+        end,
+        function(Character)
+            if Character:GetAttribute("Effects"):find("Anointed") then
+                return Call:InvokeServer(
+                    "RequestSelection",
+                    {
+                        Target = 1,
+                        Selection = "OathOfArms",
+                        User = "Player",
+                        SelectionType = "Action"
+                    }
+                )
+            end
+        end,
+    },
+}
 --
 task.spawn(function()
     local VIM = cloneref(game:GetService("VirtualInputManager"))
@@ -102,11 +126,25 @@ end)
 local BoolInd = 1
 while shared.AUTOFARMOALGO and task.wait(0.5) do
     local Character = Player.Character
-    -- Restart
-    if Character and Character:GetAttribute("Fallen") then
-        PlayerRequest:FireServer("PlayAgain")
-        task.wait(10)
-        continue
+    if Character then
+        -- Restart
+        if Character:GetAttribute("Fallen") then
+            PlayerRequest:FireServer("PlayAgain")
+            task.wait(10)
+            continue
+        end
+        
+        -- Class Pattern
+        local PatternUsed = false
+        for _, Func in next, ClassPattern[Class] do
+            if Func(Character) then
+                PatternUsed = true
+                break
+            end
+        end
+        if PatternUsed then
+            continue
+        end
     end
     -- Cast Spell
     local Enemy = LowestHealth()
