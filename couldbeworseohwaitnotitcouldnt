@@ -12,7 +12,8 @@ queue_on_teleport([[loadstring(game:HttpGet("https://raw.githubusercontent.com/c
 --
 local Player = game.Players.LocalPlayer
 
-local VotingUI = Player.PlayerGui:WaitForChild("MainUI").UI.Voting
+local MainUI = Player.PlayerGui:WaitForChild("MainUI")
+local VotingUI = MainUI.UI.Voting
 local Paths = VotingUI.Stage.Paths
 
 local Enemies = workspace:WaitForChild("Enemies")
@@ -214,7 +215,7 @@ while shared.AUTOFARMOALGO and task.wait(0.5) do
                 continue
             end
         end
-    elseif not VotingUI.Stage.Paths.Visible or VotingUI.Camp.Visible then
+    elseif not VotingUI.Stage.Paths.Visible or MainUI.UI.Camp.Visible then
         PlayerRequest:FireServer(
             "SetVote",
             1
