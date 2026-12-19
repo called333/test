@@ -130,7 +130,7 @@ task.spawn(function()
 end)
 --
 local BoolInd = 1
-while shared.AUTOFARMOALGO and task.wait(0.5) do
+while shared.AUTOFARMOALGO and task.wait(0.75) do
     local Character = Player.Character
     local IsMyTurn = MyTurn()
     if Character then
@@ -211,10 +211,11 @@ while shared.AUTOFARMOALGO and task.wait(0.5) do
                 "SetVote",
                 Path
             ) ~= "" then
-                continue
+                --continue
             end
+            continue
         end
-    else  
+    elseif not VotingUI.Stage.Paths.Visible then
         PlayerRequest:FireServer(
             "SetVote",
             1
