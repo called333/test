@@ -72,7 +72,7 @@ end
 --
 shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
 
-local Class = "Paladin"
+local Class = "Ranger"
 local Spells = {
     ["Brawler"] = {
         "Uppercut",
@@ -84,10 +84,17 @@ local Spells = {
         "Rebuke",
         "HallowedCut",
     },
+    ["Ranger"] = {
+        "FallBack",
+        "BearTrap",
+        "AimedShot",
+        "QuickShot",
+    },
 }
 local PointsAlloc = {
     ["Brawler"] = "Strength",
     ["Paladin"] = "Strength",
+    ["Ranger"] = "Dexterity",
 }
 local ClassPattern = {
     ["Paladin"] = {
@@ -143,15 +150,18 @@ while shared.AUTOFARMOALGO and task.wait(0.5) do
         end
         
         -- Class Pattern
-        local PatternUsed = false
-        for _, Func in next, ClassPattern[Class] do
-            if Func(Character, IsMyTurn) then
-                PatternUsed = true
-                break
+        local Patterns = ClassPattern[Class]
+        if Patterns then
+            local PatternUsed = false
+            for _, Func in next, Patterns do
+                if Func(Character, IsMyTurn) then
+                    PatternUsed = true
+                    break
+                end
             end
-        end
-        if PatternUsed then
-            continue
+            if PatternUsed then
+                continue
+            end
         end
     end
     -- Cast Spell
