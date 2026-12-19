@@ -211,9 +211,8 @@ while shared.AUTOFARMOALGO and task.wait(0.5) do
                 "SetVote",
                 Path
             ) ~= "" then
-                --continue
+                continue
             end
-            continue
         end
     elseif not VotingUI.Stage.Paths.Visible then
         PlayerRequest:FireServer(
