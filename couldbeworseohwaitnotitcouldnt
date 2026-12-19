@@ -214,7 +214,7 @@ while shared.AUTOFARMOALGO and task.wait(0.5) do
                 continue
             end
         end
-    elseif not VotingUI.Stage.Paths.Visible then
+    elseif not VotingUI.Stage.Paths.Visible or VotingUI.Camp.Visible then
         PlayerRequest:FireServer(
             "SetVote",
             1
