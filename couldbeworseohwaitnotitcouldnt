@@ -138,7 +138,7 @@ task.spawn(function()
 end)
 --
 local BoolInd = 1
-while shared.AUTOFARMOALGO and task.wait(0.5) do
+while shared.AUTOFARMOALGO and task.wait(0.75) do
     local Character = Player.Character
     local IsMyTurn = MyTurn()
     if Character then
