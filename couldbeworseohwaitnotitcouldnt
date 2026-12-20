@@ -214,7 +214,7 @@ while shared.AUTOFARMOALGO and task.wait(0.5) do
         continue
     end
     -- Vote Ready/Encounter
-    if VotingUI.Visible then
+    if VotingUI.Visible and VotingUI.Stage.Paths.Visible then
         local Path = GetPath()
         if Path then
             print(Path)
