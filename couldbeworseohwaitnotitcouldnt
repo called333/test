@@ -20,6 +20,8 @@ local Enemies = workspace:WaitForChild("Enemies")
 local Remotes = game.ReplicatedStorage:WaitForChild("Remotes")
 local Call = Remotes.RequestPlayer
 local PlayerRequest = Remotes.PlayerRequest
+
+local HttpService = game:GetService("HttpService")
 --
 local function GetPath()
     local Cards = Paths:FindFirstChild("Cards")
@@ -54,6 +56,9 @@ local function LowestHealth(Percentage)
     end)
     return EnemyTable
 end
+local function Decode(Str)
+    return HttpService:JSONDecode(str)
+end
 --
 local function MyTurn()
     return Player.Character and Player.Character:FindFirstChild("TurnCueRim")
@@ -72,8 +77,13 @@ end
 --
 shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
 
-local Class = "Brawler"
+local Class = "Devourer"
 local Spells = {
+    ["Devourer"] = {
+        "Kindle",
+        "Witchbrand",
+        "HexJab",
+    },
     ["Brawler"] = {
         "Haymaker",
         "Uppercut",
@@ -92,11 +102,73 @@ local Spells = {
     },
 }
 local PointsAlloc = {
+    ["Devourer"] = "Strength",
     ["Brawler"] = "Strength",
     ["Paladin"] = "Strength",
     ["Ranger"] = "Dexterity",
 }
 local ClassPattern = {
+    ["Devourer"] = {
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                return Call:InvokeServer(
+                    "RequestSelection",
+                    {
+                        Selection = "Kindle",
+                        User = "Player",
+                        SelectionType = "Action"
+                    }
+                )
+            end
+        end,
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                return Call:InvokeServer(
+                    "RequestSelection",
+                    {
+                        Selection = "PyreSweep",
+                        User = "Player",
+                        SelectionType = "Action"
+                    }
+                )
+            end
+        end,
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                return Call:InvokeServer(
+                    "RequestSelection",
+                    {
+                        Selection = "Hexflame",
+                        User = "Player",
+                        SelectionType = "Action"
+                    }
+                )
+            end
+        end,
+        function(Character, IsMyTurn)
+            local HP, MaxHP = Character:GetAttribute("Health"), Character:GetAttribute("MaxHealth")
+            if IsMyTurn and HP < MaxHP then
+                local CurrentEnemies = GetEnemies()
+                local Current, Target = 0, #Enemies
+                for _, Enemy in next, CurrentEnemies do
+                    local EnemyEffects = (Enemy.Effects and Decode(Enemy.Effects))
+                    if EnemyEffects and EnemyEffects["Witchburn"] then
+                        Current += 1
+                    end
+                end
+                if Current >= Target then
+                    return Call:InvokeServer(
+                        "RequestSelection",
+                        {
+                            Selection = "DevourTheFlame",
+                            User = "Player",
+                            SelectionType = "Action"
+                        }
+                    )
+                end
+            end
+        end,
+    },
     ["Paladin"] = {
         function(Character, IsMyTurn)
             if IsMyTurn and Character:GetAttribute("PaladinStance") ~= "Zeal" then
