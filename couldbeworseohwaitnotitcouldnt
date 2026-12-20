@@ -138,7 +138,29 @@ task.spawn(function()
 end)
 --
 local BoolInd = 1
-while shared.AUTOFARMOALGO and task.wait(0.75) do
+task.spawn(function()
+    while shared.AUTOFARMOALGO and task.wait(1.25) do
+        -- Vote Ready/Encounter
+        if VotingUI.Visible and VotingUI.Stage.Paths.Visible then
+            local Path = GetPath()
+            if Path then
+                print(Path)
+                if PlayerRequest:FireServer(
+                    "SetVote",
+                    Path
+                ) ~= "" then
+                    continue
+                end
+            end
+        elseif not VotingUI.Stage.Paths.Visible or MainUI.UI.Camp.Visible then
+            PlayerRequest:FireServer(
+                "SetVote",
+                1
+            )
+        end
+    end
+end)
+while shared.AUTOFARMOALGO and task.wait(0.25) do
     local Character = Player.Character
     local IsMyTurn = MyTurn()
     if Character then
@@ -212,23 +234,5 @@ while shared.AUTOFARMOALGO and task.wait(0.75) do
     -- Point Allocation
     if Call:InvokeServer("SpendStatPoint", PointsAlloc[Class]) then
         continue
-    end
-    -- Vote Ready/Encounter
-    if VotingUI.Visible and VotingUI.Stage.Paths.Visible then
-        local Path = GetPath()
-        if Path then
-            print(Path)
-            if PlayerRequest:FireServer(
-                "SetVote",
-                Path
-            ) ~= "" then
-                continue
-            end
-        end
-    elseif not VotingUI.Stage.Paths.Visible or MainUI.UI.Camp.Visible then
-        PlayerRequest:FireServer(
-            "SetVote",
-            1
-        )
     end
 end
