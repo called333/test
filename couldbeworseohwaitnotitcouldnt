@@ -72,7 +72,7 @@ end
 --
 shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
 
-local Class = "Paladin"
+local Class = "Brawler"
 local Spells = {
     ["Brawler"] = {
         "Uppercut",
@@ -81,7 +81,7 @@ local Spells = {
     },
     ["Paladin"] = {
         "SmitingBlow",
-        "Rebuke",
+        --"Rebuke",
         "HallowedCut",
     },
     ["Ranger"] = {
@@ -108,17 +108,83 @@ local ClassPattern = {
         function(Character, IsMyTurn)
             if IsMyTurn then
                 local Statuses = Character:GetAttribute("Effects")
+                if Statuses and not Statuses:find("Consecration") then
+                    return Call:InvokeServer(
+                        "RequestSelection",
+                        {
+                            Selection = "Consecrate",
+                            User = "Player",
+                            SelectionType = "Action"
+                        }
+                    )
+                end
+            end
+        end,
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                local Statuses = Character:GetAttribute("Effects")
                 if Statuses and not Statuses:find("Anointed") then
                     return Call:InvokeServer(
                         "RequestSelection",
                         {
-                            Target = 1,
+                            Target = Character:GetAttribute("Order"),
                             Selection = "OathOfArms",
                             User = "Player",
                             SelectionType = "Action"
                         }
                     )
                 end
+            end
+        end,
+        function(Character, IsMyTurn)
+            local Statuses = Character:GetAttribute("Effects")
+            if IsMyTurn and (Statuses and Statuses:find("Anointed")) then
+                local Enemy = LowestHealth()
+                if next(Enemy) and IsMyTurn then
+                    for Ind = #Enemy, 1, -1 do
+                        if Cast(Enemy[Ind].Order, "FinalJudgement") then 
+                            return true
+                        end
+                    end
+                end
+            end
+        end,
+    },
+    ["Brawler"] = {
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                return Call:InvokeServer(
+                    "RequestSelection",
+                    {
+                        Selection = "Limitbreaker",
+                        User = "Player",
+                        SelectionType = "Action"
+                    }
+                )
+            end
+        end,
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                return Call:InvokeServer(
+                    "RequestSelection",
+                    {
+                        Selection = "GroundPound",
+                        User = "Player",
+                        SelectionType = "Action"
+                    }
+                )
+            end
+        end,
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                return Call:InvokeServer(
+                    "RequestSelection",
+                    {
+                        Selection = "SlipCounter",
+                        User = "Player",
+                        SelectionType = "Action"
+                    }
+                )
             end
         end,
     },
