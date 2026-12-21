@@ -303,7 +303,7 @@ while shared.AUTOFARMOALGO and task.wait(0.25) do
     local IsMyTurn = MyTurn()
     
     -- Restart
-    if MainUI.UI.RunEnd then
+    if MainUI.UI.RunEnd.Visible then
         PlayerRequest:FireServer("PlayAgain")
         task.wait(10)
         continue
