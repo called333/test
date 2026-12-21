@@ -348,13 +348,15 @@ while shared.AUTOFARMOALGO and task.wait(0.25) do
         continue
     end
     -- Relic Selection
-    Call:InvokeServer(
-        "PickRelic",
-        {
-            Token = 1,
-            Id = false
-        }
-    )
+    for Ind = -2, 2 do 
+        Call:InvokeServer(
+            "PickRelic",
+            {
+                Token = Ind,
+                Id = false
+            }
+        )
+    end
     -- Card Selection
     for Ind = BoolInd, BoolInd + 5 do
         if Call:InvokeServer(
