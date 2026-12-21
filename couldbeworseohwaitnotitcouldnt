@@ -102,7 +102,7 @@ local Spells = {
     },
 }
 local PointsAlloc = {
-    ["Devourer"] = "Strength",
+    ["Devourer"] = "Constitution",
     ["Brawler"] = "Strength",
     ["Paladin"] = "Strength",
     ["Ranger"] = "Dexterity",
