@@ -77,7 +77,7 @@ end
 --
 shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
 
-local Class = "Devourer"
+local Class = "Paladin"
 local Spells = {
     ["Devourer"] = {
         "Kindle",
