@@ -102,7 +102,7 @@ local Spells = {
     },
 }
 local PointsAlloc = {
-    ["Devourer"] = "Faith", --"Strength",
+    ["Devourer"] = "Strength",
     ["Brawler"] = "Strength",
     ["Paladin"] = "Strength",
     ["Ranger"] = "Dexterity",
@@ -135,7 +135,7 @@ local ClassPattern = {
         end,
         function(Character, IsMyTurn)
             local HP, MaxHP = Character:GetAttribute("Health"), Character:GetAttribute("MaxHealth")
-            if IsMyTurn and HP < MaxHP then
+            if IsMyTurn and HP < (MaxHP/2) then
                 local CurrentEnemies = GetEnemies()
                 local Current, Target = 0, #CurrentEnemies
                 for _, Enemy in next, CurrentEnemies do
@@ -308,14 +308,7 @@ while shared.AUTOFARMOALGO and task.wait(0.25) do
             task.wait(10)
             continue
         end
-        -- Relic Selection
-        Call:InvokeServer(
-            "PickRelic",
-            {
-                Token = 1,
-                Id = false
-            }
-        )
+        
         -- Class Pattern
         local Patterns = ClassPattern[Class]
         if Patterns then
@@ -354,6 +347,14 @@ while shared.AUTOFARMOALGO and task.wait(0.25) do
         end
         continue
     end
+    -- Relic Selection
+    Call:InvokeServer(
+        "PickRelic",
+        {
+            Token = 1,
+            Id = false
+        }
+    )
     -- Card Selection
     for Ind = BoolInd, BoolInd + 5 do
         if Call:InvokeServer(
