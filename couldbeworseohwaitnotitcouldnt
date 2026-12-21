@@ -301,14 +301,14 @@ end)
 while shared.AUTOFARMOALGO and task.wait(0.25) do
     local Character = Player.Character
     local IsMyTurn = MyTurn()
+    
+    -- Restart
+    if MainUI.UI.RunEnd then
+        PlayerRequest:FireServer("PlayAgain")
+        task.wait(10)
+        continue
+    end
     if Character then
-        -- Restart
-        if Character:GetAttribute("Fallen") then
-            PlayerRequest:FireServer("PlayAgain")
-            task.wait(10)
-            continue
-        end
-        
         -- Class Pattern
         local Patterns = ClassPattern[Class]
         if Patterns then
