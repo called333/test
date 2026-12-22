@@ -77,8 +77,15 @@ end
 --
 shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
 
-local Class = "Paladin"
+local Class = "Rogue"
 local Spells = {
+    ["Rogue"] = {
+        "ThousandCuts",
+        "Backstab",
+        "FanOfBlased",
+        "PinPointedStrikes",
+        "Strike",
+    },
     ["Devourer"] = {
         "Kindle",
         "Witchbrand",
@@ -102,12 +109,27 @@ local Spells = {
     },
 }
 local PointsAlloc = {
-    ["Devourer"] = "Constitution",
+    ["Devourer"] = "Strength",
     ["Brawler"] = "Strength",
     ["Paladin"] = "Strength",
     ["Ranger"] = "Dexterity",
+    ["Rogue"] = "Strength",
 }
 local ClassPattern = {
+    ["Rogue"] = {
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                return Call:InvokeServer(
+                    "RequestSelection",
+                    {
+                        Selection = "Stealth",
+                        User = "Player",
+                        SelectionType = "Action"
+                    }
+                )
+            end
+        end,
+    },
     ["Devourer"] = {
         function(Character, IsMyTurn)
             if IsMyTurn then
@@ -268,9 +290,9 @@ task.spawn(function()
 
     local XLoc, YLoc = 927, 533
     print("Starting anti afk")
-    while shared.AUTOFARMOALGO and task.wait(3) do
-        VIM:SendMouseButtonEvent(XLoc, YLoc, 0, true, game, 0)
-        VIM:SendMouseButtonEvent(XLoc, YLoc, 0, false, game, 0)
+    while shared.AUTOFARMOALGO and task.wait(120) do
+        --VIM:SendMouseButtonEvent(XLoc, YLoc, 0, true, game, 0)
+        --VIM:SendMouseButtonEvent(XLoc, YLoc, 0, false, game, 0)
     end
     print("Anti afk disabled")
 end)
