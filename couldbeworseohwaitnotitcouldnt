@@ -82,8 +82,8 @@ local Spells = {
     ["Rogue"] = {
         "ThousandCuts",
         "PinPointedStrikes",
-        "Backstab",
         "FanOfBlased",
+        "Backstab",
         "Strike",
     },
     ["Devourer"] = {
