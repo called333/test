@@ -77,11 +77,15 @@ end
 --
 shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
 
-local Class = "Rogue"
+local Class = "Mistwalker"
 local Spells = {
+    ["Mistwalker"] = {
+        "PaleRequiem",
+        "Haunt",
+        "Flicker",
+        "Lunge",
+    },
     ["Rogue"] = {
-        "ThousandCuts",
-        "FanOfBlades",
         "PinPointedStrikes",
         "Backstab",
         "Strike",
@@ -113,9 +117,24 @@ local PointsAlloc = {
     ["Brawler"] = "Strength",
     ["Paladin"] = "Strength",
     ["Ranger"] = "Dexterity",
-    ["Rogue"] = "Strength",
+    ["Rogue"] = "Dexterity",
+    ["Mistwalker"] = "Dexterity",
 }
 local ClassPattern = {
+    ["Mistwalker"] = {
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                return Call:InvokeServer(
+                    "RequestSelection",
+                    {
+                        Selection = "Riposte",
+                        User = "Player",
+                        SelectionType = "Action"
+                    }
+                )
+            end
+        end,
+    },
     ["Rogue"] = {
         function(Character, IsMyTurn)
             if IsMyTurn then
@@ -127,6 +146,30 @@ local ClassPattern = {
                         SelectionType = "Action"
                     }
                 )
+            end
+        end,
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                local Enemy = LowestHealth()
+                if next(Enemy) and IsMyTurn then
+                    for Ind = 1, #Enemy do
+                        if Cast(Enemy[Ind].Order, "ThousandCuts") then 
+                            return true
+                        end
+                    end
+                end
+            end
+        end,
+        function(Character, IsMyTurn)
+            if IsMyTurn then
+                local Enemy = LowestHealth()
+                if next(Enemy) and IsMyTurn then
+                    for Ind = #Enemy, 1, -1 do
+                        if Cast(Enemy[Ind].Order, "FanOfBlades") then 
+                            return true
+                        end
+                    end
+                end
             end
         end,
     },
