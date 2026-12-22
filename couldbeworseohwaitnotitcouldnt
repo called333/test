@@ -81,7 +81,7 @@ local Class = "Rogue"
 local Spells = {
     ["Rogue"] = {
         "ThousandCuts",
-        "FanOfBlased",
+        "FanOfBlades",
         "PinPointedStrikes",
         "Backstab",
         "Strike",
