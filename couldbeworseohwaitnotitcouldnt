@@ -80,8 +80,8 @@ shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
 local Class = "Mistwalker"
 local Spells = {
     ["Mistwalker"] = {
+        "Mistflicker",
         "PaleRequiem",
-        "Haunt",
         "Flicker",
         "Lunge",
     },
@@ -118,7 +118,7 @@ local PointsAlloc = {
     ["Paladin"] = "Strength",
     ["Ranger"] = "Dexterity",
     ["Rogue"] = "Dexterity",
-    ["Mistwalker"] = "Dexterity",
+    ["Mistwalker"] = "Constitution", --"Dexterity",
 }
 local ClassPattern = {
     ["Mistwalker"] = {
@@ -132,6 +132,19 @@ local ClassPattern = {
                         SelectionType = "Action"
                     }
                 )
+            end
+        end,
+        function(Character, IsMyTurn)
+            local Statuses = Character:GetAttribute("Effects")
+            if IsMyTurn and (Statuses and Statuses:find("Anointed")) then
+                local Enemy = LowestHealth()
+                if next(Enemy) and IsMyTurn then
+                    for Ind = #Enemy, 1, -1 do
+                        if Cast(Enemy[Ind].Order, "Haunt") then 
+                            return true
+                        end
+                    end
+                end
             end
         end,
     },
