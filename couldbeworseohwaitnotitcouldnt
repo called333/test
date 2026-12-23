@@ -117,7 +117,7 @@ local PointsAlloc = {
     ["Paladin"] = "Strength",
     ["Ranger"] = "Dexterity",
     ["Rogue"] = "Dexterity",
-    ["Mistwalker"] = "Constitution", --"Dexterity",
+    ["Mistwalker"] = "Dexterity", --"Constitution", --"Dexterity",
 }
 local ClassPattern = {
     ["Mistwalker"] = {
@@ -135,7 +135,7 @@ local ClassPattern = {
         end,
         function(Character, IsMyTurn)
             local Statuses = Character:GetAttribute("Effects") and Decode(Character:GetAttribute("Effects"))
-            if IsMyTurn and (Statuses and Statuses.Mist and tonumber(Statuses.Mist) >= 75) then
+            if IsMyTurn and (Statuses and Statuses.Mist and tonumber(Statuses.Mist.Stacks) >= 75) then
                 local Enemy = LowestHealth()
                 if next(Enemy) and IsMyTurn then
                     for Ind = #Enemy, 1, -1 do
