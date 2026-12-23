@@ -406,9 +406,7 @@ while shared.AUTOFARMOALGO and task.wait(0.25) do
                 Card = 1,
             }
         ) then
-            BoolInd += 1
-        else
-            break
+            BoolInd += 1; break
         end
     end
 
