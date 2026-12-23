@@ -81,7 +81,6 @@ local Class = "Mistwalker"
 local Spells = {
     ["Mistwalker"] = {
         "Mistflicker",
-        "PaleRequiem",
         "Flicker",
         "Lunge",
     },
@@ -135,6 +134,19 @@ local ClassPattern = {
             end
         end,
         function(Character, IsMyTurn)
+            local Statuses = Character:GetAttribute("Effects") and Decode(Character:GetAttribute("Effects"))
+            if IsMyTurn and (Statuses and Statuses.Mist and tonumber(Statuses.Mist) >= 75) then
+                local Enemy = LowestHealth()
+                if next(Enemy) and IsMyTurn then
+                    for Ind = #Enemy, 1, -1 do
+                        if Cast(Enemy[Ind].Order, "PaleRequiem") then 
+                            return true
+                        end
+                    end
+                end
+            end
+        end,
+        function(Character, IsMyTurn)
             if IsMyTurn then
                 local Enemy = LowestHealth()
                 if next(Enemy) and IsMyTurn then
@@ -161,7 +173,7 @@ local ClassPattern = {
             end
         end,
         function(Character, IsMyTurn)
-            if IsMyTurn then
+            if IsMyTurn and Statuses then
                 local Enemy = LowestHealth()
                 if next(Enemy) and IsMyTurn then
                     for Ind = 1, #Enemy do
