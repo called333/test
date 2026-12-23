@@ -368,6 +368,10 @@ end)
 local BoolInd = 1
 task.spawn(function()
     while shared.AUTOFARMOALGO and task.wait(2.65) do
+        -- Point Allocation
+        if Call:InvokeServer("SpendStatPoint", PointsAlloc[Class]) then
+            continue
+        end
         -- Vote Ready/Encounter
         if VotingUI.Visible and VotingUI.Stage.Paths.Visible then
             local Path = GetPath()
@@ -459,9 +463,5 @@ while shared.AUTOFARMOALGO and task.wait(0.25) do
                 Id = false
             }
         )
-    end
-    -- Point Allocation
-    if Call:InvokeServer("SpendStatPoint", PointsAlloc[Class]) then
-        continue
     end
 end
