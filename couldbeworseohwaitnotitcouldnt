@@ -135,8 +135,7 @@ local ClassPattern = {
             end
         end,
         function(Character, IsMyTurn)
-            local Statuses = Character:GetAttribute("Effects")
-            if IsMyTurn and (Statuses and Statuses:find("Anointed")) then
+            if IsMyTurn then
                 local Enemy = LowestHealth()
                 if next(Enemy) and IsMyTurn then
                     for Ind = #Enemy, 1, -1 do
