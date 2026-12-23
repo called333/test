@@ -117,7 +117,7 @@ local PointsAlloc = {
     ["Paladin"] = "Strength",
     ["Ranger"] = "Dexterity",
     ["Rogue"] = "Dexterity",
-    ["Mistwalker"] = "Dexterity", --"Constitution", --"Dexterity",
+    ["Mistwalker"] = "Constitution", --"Constitution", --"Dexterity",
 }
 local ClassPattern = {
     ["Mistwalker"] = {
@@ -397,6 +397,21 @@ while shared.AUTOFARMOALGO and task.wait(0.25) do
         task.wait(10)
         continue
     end
+    -- Card Selection
+    for Ind = BoolInd, BoolInd + 5 do
+        if Call:InvokeServer(
+            "PickBoon",
+            {
+                Draft = Ind,
+                Card = 1,
+            }
+        ) then
+            BoolInd += 1
+        else
+            break
+        end
+    end
+
     if Character then
         -- Class Pattern
         local Patterns = ClassPattern[Class]
@@ -445,20 +460,6 @@ while shared.AUTOFARMOALGO and task.wait(0.25) do
                 Id = false
             }
         )
-    end
-    -- Card Selection
-    for Ind = BoolInd, BoolInd + 5 do
-        if Call:InvokeServer(
-            "PickBoon",
-            {
-                Draft = Ind,
-                Card = 1,
-            }
-        ) then
-            BoolInd += 1
-        else
-            break
-        end
     end
     -- Point Allocation
     if Call:InvokeServer("SpendStatPoint", PointsAlloc[Class]) then
