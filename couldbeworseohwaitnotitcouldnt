@@ -359,8 +359,8 @@ task.spawn(function()
     local XLoc, YLoc = 927, 533
     print("Starting anti afk")
     while shared.AUTOFARMOALGO and task.wait(120) do
-        --VIM:SendMouseButtonEvent(XLoc, YLoc, 0, true, game, 0)
-        --VIM:SendMouseButtonEvent(XLoc, YLoc, 0, false, game, 0)
+        VIM:SendMouseButtonEvent(XLoc, YLoc, 0, true, game, 0)
+        VIM:SendMouseButtonEvent(XLoc, YLoc, 0, false, game, 0)
     end
     print("Anti afk disabled")
 end)
