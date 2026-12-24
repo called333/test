@@ -80,7 +80,7 @@ shared.AUTOFARMOALGO = not shared.AUTOFARMOALGO
 local Class = "Mistwalker"
 local Spells = {
     ["Mistwalker"] = {
-        "Bite",
+        --"Bite",
         "Mistflicker",
         "Flicker",
         "Lunge",
