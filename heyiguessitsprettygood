@@ -34,7 +34,7 @@ local function Backup()
         while task.wait(0.5) do
             if MainUI.UI.RunEnd.Visible then
                 PlayerRequest:FireServer("PlayAgain")
-                task.wait(10)
+                task.wait(25)
                 continue
             end
 
