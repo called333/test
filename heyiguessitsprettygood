@@ -38,7 +38,7 @@ local function Backup()
                 continue
             end
 
-            if CampTimer >= 30 then
+            if CampTimer >= 25 then
                 CampTimer = 0
                 PlayerRequest:FireServer(
                     "SetVote",
