@@ -1,8 +1,21 @@
 if not game:IsLoaded() then game.Loaded:Wait() end
+local LobbyId = 131265944306448
+local Player = game.Players.LocalPlayer
+while task.wait(1) do
+    if game.PlaceId == LobbyId then
+        if Player:GetAttribute("DataLoaded") then
+            break
+        end
+    else
+        if Player:GetAttribute("DataLoaded") and Player:GetAttribute("Loaded") then
+            break
+        end
+    end
+end
+task.wait(15)
 --
 queue_on_teleport([[loadstring(game:HttpGet("https://raw.githubusercontent.com/called333/test/refs/heads/main/heyiguessitsprettygood"))()]])
 --
-task.wait(15)
 local Environment = (getgenv and getgenv()) or shared or _G
 
 if type(loadfile) ~= "function" then
@@ -16,7 +29,6 @@ local Candidates = {
 }
 
 local function Backup()
-    local Player = game.Players.LocalPlayer
 
     local MainUI = Player.PlayerGui:WaitForChild("MainUI")
     local VotingUI = MainUI.UI.Voting
