@@ -14,7 +14,7 @@ while task.wait(1) do
     end
 end
 warn("Loaded")
-task.wait(20)
+task.wait(15)
 --
 queue_on_teleport([[loadstring(game:HttpGet("https://raw.githubusercontent.com/called333/test/refs/heads/main/heyiguessitsprettygood"))()]])
 --
