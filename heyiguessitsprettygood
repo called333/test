@@ -32,13 +32,13 @@ local Candidates = {
 
 local function Backup()
     task.spawn(function()
-        local VirtualInputManager = game:GetService("VirtualInputManager")
+        local VIM = cloneref(game:GetService("VirtualInputManager"))
         local Map = workspace:WaitForChild("Map")
         while task.wait(0.1) do
             if Map:FindFirstChild("RootmawShaft") then
-                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Space, false, game)
+                VIM:SendKeyEvent(true, Enum.KeyCode.Space, false, game)
                 task.wait(0.05)
-                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Space, false, game)
+                VIM:SendKeyEvent(false, Enum.KeyCode.Space, false, game)
             end
         end
     end)
