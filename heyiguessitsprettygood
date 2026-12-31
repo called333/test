@@ -51,7 +51,7 @@ for _, Root in next, Candidates do
         local Chunk = loadfile(Root .. "/loader.lua")
         if type(Chunk) == "function" then
             Environment.GW_BOT_PROJECT_ROOT = Root
-            --Backup()
+            Backup()
             return Chunk()
         end
     end
