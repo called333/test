@@ -31,41 +31,15 @@ local Candidates = {
 }
 
 local function Backup()
-
-    local MainUI = Player.PlayerGui:WaitForChild("MainUI")
-    local VotingUI = MainUI.UI.Voting
-    local Paths = VotingUI.Stage.Paths
-
-    local Enemies = workspace:WaitForChild("Enemies")
-    local Remotes = game.ReplicatedStorage:WaitForChild("Remotes")
-    local Call = Remotes.RequestPlayer
-    local PlayerRequest = Remotes.PlayerRequest
-
-    local CampTimer = 0
-    local function IsCamp()
-        return MainUI.UI.Camp.Visible
-    end
     task.spawn(function()
-        while task.wait(0.5) do
-            if MainUI.UI.RunEnd.Visible then
-                PlayerRequest:FireServer("PlayAgain")
-                task.wait(25)
-                continue
+        local VirtualInputManager = game:GetService("VirtualInputManager")
+        local Map = workspace:WaitForChild("Map")
+        while task.wait(0.1) do
+            if Map:FindFirstChild("RootmawShaft") then
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Space, false, game)
+                task.wait(0.05)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Space, false, game)
             end
-
-            if CampTimer >= 25 then
-                CampTimer = 0
-                PlayerRequest:FireServer(
-                    "SetVote",
-                    1
-                )
-                continue
-            end
-            if IsCamp() then
-                CampTimer += 1
-                continue
-            end
-            CampTimer = 0
         end
     end)
 end
