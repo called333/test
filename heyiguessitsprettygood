@@ -25,6 +25,7 @@ if type(loadfile) ~= "function" then
 end
 
 local Candidates = {
+    "GWBotProjectBACKUP",
     Environment.GW_BOT_PROJECT_ROOT,
     "GWBotProject",
     "Scr/GWBotProject",
