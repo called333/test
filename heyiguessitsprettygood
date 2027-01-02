@@ -36,7 +36,7 @@ local function Backup()
         local PPS = cloneref(game:GetService("ProximityPromptService"))
         PPS.PromptButtonHoldBegan:Connect(function(Prompt)
     		fireproximityprompt(Prompt)
-    	end
+    	end)
     end)
 end
 
