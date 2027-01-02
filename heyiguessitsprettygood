@@ -26,22 +26,17 @@ end
 
 local Candidates = {
     "GWBotProjectBACKUP",
-    Environment.GW_BOT_PROJECT_ROOT,
-    "GWBotProject",
-    "Scr/GWBotProject",
+    --Environment.GW_BOT_PROJECT_ROOT,
+    --"GWBotProject",
+    --"Scr/GWBotProject",
 }
 
 local function Backup()
     task.spawn(function()
-        local VIM = cloneref(game:GetService("VirtualInputManager"))
-        local Map = workspace:WaitForChild("Map")
-        while task.wait(0.1) do
-            if Map:FindFirstChild("RootmawShaft") then
-                VIM:SendKeyEvent(true, Enum.KeyCode.Space, false, game)
-                task.wait(0.05)
-                VIM:SendKeyEvent(false, Enum.KeyCode.Space, false, game)
-            end
-        end
+        local PPS = cloneref(game:GetService("ProximityPromptService"))
+        PPS.PromptButtonHoldBegan:Connect(function(Prompt)
+    		fireproximityprompt(Prompt)
+    	end
     end)
 end
 
@@ -52,7 +47,7 @@ for _, Root in next, Candidates do
         local Chunk = loadfile(Root .. "/loader.lua")
         if type(Chunk) == "function" then
             Environment.GW_BOT_PROJECT_ROOT = Root
-            --Backup()
+            Backup()
             return Chunk()
         end
     end
